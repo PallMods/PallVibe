@@ -1,0 +1,38 @@
+name: Build PallVibe Original Android APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack original Android source
+        run: tar -xJf source/PallVibe-Original-source.tar.xz
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK
+        run: sdkmanager --install 'platforms;android-36' 'build-tools;36.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Build debug APK
+        working-directory: PallVibe-Original
+        run: gradle --no-daemon :app:assembleDebug --stacktrace
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PallVibe-original-debug-apk
+          path: PallVibe-Original/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+      - name: Upload Android source
+        uses: actions/upload-artifact@v4
+        with:
+          name: PallVibe-original-source
+          path: source/PallVibe-Original-source.tar.xz
