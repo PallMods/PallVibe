@@ -1,42 +1,18 @@
-# PallVibe
+# PallVibe Android — original Kotlin project
 
-**PallVibe** — aplikasi musik Android oleh **PallX**.
+**Preview 0.2.0 (belum full Auvalys).** Tidak menggunakan hasil modifikasi APK Auvalys.
 
-> **Status:** PallVibe 5.0.0 masih dalam tahap **Alpha (uji coba)**. APK belum dipublikasikan di GitHub Releases dan belum diverifikasi dapat berjalan di perangkat Android.
+## Yang sudah diimplementasikan
 
-## Informasi proyek
+- Pencarian katalog musik Audius dan streaming audio dengan Media3; katalog bukan YouTube Music, API dapat berubah atau meminta API key.
+- Library musik lokal: pilih file atau pindai file musik di HP (dengan izin).
+- Koleksi favorit, artwork album online, mini player dan background music service.
+- Pencarian dan lirik sinkron via LRCLIB jika lagu ditemukan.
+- Chord chart manual tersinkron, transpose dan capo. **Belum ada analisis chord otomatis.**
+- Kerangka Google OAuth Firebase, Room Firestore, interkom LiveKit. **Memerlukan konfigurasi proyek server/kredensial sendiri.** AI noise isolation manusia belum jadi.
 
-| Bagian | Keterangan |
-| --- | --- |
-| Nama aplikasi | PallVibe |
-| Developer | PallX |
-| Versi target | 5.0.0 |
-| Package target | `com.pallx.pallvibe` |
-| Platform | Android |
-| Tampilan | Liquid Glass / Material You |
-| Status rilis | Alpha — belum diuji |
+## Source dan APK
 
-## Fitur yang sedang dikerjakan
+Android Studio source disimpan dalam `source/PallVibe-Original-source.tar.xz` dan dapat diunduh pula sebagai ZIP dari percakapan. GitHub Actions otomatis membangun APK debug dari archive tersebut. Build sukses tidak otomatis membuktikan seluruh fitur sudah berjalan di perangkat.
 
-- Desain ikon aplikasi dengan 20 tema (Default sampai Ivory).
-- Deep link undangan Titik Temu: `pallvibe://temu/{code}`.
-- Deep link Dengar Bersama: `pallvibe://room/{code}`.
-- Halaman web undangan: `https://srv.pallvibe.my.id/t/{code}` dan `https://srv.pallvibe.my.id/r/{code}`.
-- Penyesuaian branding, pengaturan, dan fitur musik.
-
-> Link undangan belum menjamin sinkronisasi Room/Titik Temu aktif sampai backend kompatibel tersedia.
-
-## Unduhan
-
-**Belum ada APK resmi siap pakai di repository ini.**
-
-Ketika build sudah siap diuji, APK akan disertakan di bagian **[Releases](https://github.com/PallMods/PallVibe/releases)**. Hindari menyebarkan versi alpha sebagai rilis stabil.
-
-## Tautan
-
-- Website: https://pallvibe.my.id
-- Developer: https://github.com/PallMods
-- Telegram: https://t.me/pallXmodstele
-
----
-PallVibe • Developed by PallX
+Developer: PallX • Package: `com.pallx.pallvibe`
